@@ -383,20 +383,28 @@ sub = first_notes[first_notes["intercept"].between(edges[0], edges[-1])].copy()
 sub["bin"] = pd.cut(sub["intercept"], edges)
 
 fig, ax = plt.subplots(figsize=(7, 4.5))
-for col, marker, label in [
-    ("ever_published", "o", "ever published (ever CRH)"),
-    ("ever_met_crh_criteria", "s", "ever met CRH criteria (incl. held-by-delay)"),
-]:
+
+#conds =     ("ever_published", "o", "ever published (ever CRH)"),
+#    ("ever_met_crh_criteria", "s", "ever met CRH criteria (incl. held-by-delay)"),
+
+conds =     ("ever_published", "o", "ever published (ever CRH)")
+
+
+for col, marker, label in [conds]:
     g = sub.groupby("bin", observed=True).agg(
         p=(col, "mean"), x=("intercept", "mean")
     )
     ax.plot(g["x"], g["p"], marker, ms=4, ls="none", label=label)
 ax.axvline(CUTOFF, ls="--", lw=1, color="grey")
-ax.set_xlabel("intercept (running variable, deciding algorithm)")
-ax.set_ylabel("P(indicator)")
+ax.set_xlabel("final Note helpfulness score")
+ax.set_ylabel("P(ever published)")
 ax.set_ylim(-0.02, 1.02)
-ax.legend(frameon=False, loc="upper left")
-ax.set_title("First stage: publication status by intercept")
+#ax.legend(frameon=False, loc="upper left")
+#ax.set_title("First stage: publication status by intercept")
+
+fig.savefig('paper-outputs/everpublished.png',dpi=300, bbox_inches='tight') #https://raw.githubusercontent.com/zahra-arjm/community_notes/main/paper-outputs/RDD.png
+
+plt.show()
 
 # ---- numeric verdict, narrow bands ----
 for lo, hi in [(0.195,0.205),(0.35, 0.40), (0.38, 0.40), (0.39, 0.40), (0.40, 0.42),(0.595,0.605)]:
