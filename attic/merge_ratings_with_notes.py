@@ -12,7 +12,7 @@ import socket #to get host machine identity
 print("identifying host machine")
 #test which machine we are on and set working directory
 if 'tom' in socket.gethostname():
-    os.chdir('/home/tom/Desktop/communitynotes/data2024-12-19')
+    os.chdir('/home/tom/Desktop/community_notes/')
 elif 'zahra' in socket.gethostname():
     os.chdir('/home/zahra/Documents/Tom_Stafford/Community_Notes/analysis/community_notes')
 else:
@@ -40,6 +40,10 @@ df = pd.merge(df, note_history, how='left', on='noteId')
 
 # check columns and keep the useful ones
 # print(df.columns[:20])
+
+# # find intercept columns to see where intercepts are stored for each algorithm
+# intercept_cols = df.columns[df.columns.str.match('.*NoteIntercept$')]
+# print(intercept_cols)
 
 # rename duplicate columns
 df.rename(columns={'noteAuthorParticipantId_x': 'noteAuthorParticipantId',
@@ -70,10 +74,12 @@ df_short = df[
     'expansionNoteIntercept', 'expansionNoteFactor1', 'expansionRatingStatus',
     'coverageNoteIntercept', 'coverageNoteFactor1', 'coverageRatingStatus',
     'coreNoteInterceptMin', 'coreNoteInterceptMax',
+    'coreWithTopicsNoteFactor1', 'coreWithTopicsNoteIntercept', 'coreWithTopicsNoteInterceptMax',
     'expansionNoteInterceptMin', 'expansionNoteInterceptMax',
     'coverageNoteInterceptMin', 'coverageNoteInterceptMax',
     'groupNoteIntercept', 'groupNoteFactor1', 'groupRatingStatus',
     'groupNoteInterceptMax', 'groupNoteInterceptMin', 
+    'expansionPlusNoteIntercept', 'expansionPlusNoteFactor1', 'expansionPlusRatingStatus',
     'modelingGroup',
     # 'believable', deprecated!
     # 'harmful', 
@@ -92,7 +98,8 @@ df_short = df[
     # 'notMisleadingPersonalOpinion', 
     # 'trustworthySources',
     'summary',
-    'isMediaNote',]
+    'isMediaNote',
+    'timestampMillisOfFirstNmrDueToMinStableCrhTime',]
 ]
 
 
